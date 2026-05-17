@@ -1,0 +1,349 @@
+/* ============================================================
+   MATT KUCHNIE — ZŁOTY ATELIER DESIGN SYSTEM
+   Philosophy: Contemporary Baroque meets Brutalist Typography
+   Colors: Deep black (#080808) + warm gold (#C9A96E) + ivory (#F0EBE0)
+   Fonts: Cormorant Garamond (display) + Montserrat (body)
+   ============================================================ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Custom luxury tokens */
+  --color-gold: oklch(0.73 0.09 75);
+  --color-gold-light: oklch(0.82 0.08 78);
+  --color-gold-dark: oklch(0.58 0.08 72);
+  --color-ivory: oklch(0.94 0.015 80);
+  --color-obsidian: oklch(0.09 0.005 280);
+  --color-charcoal: oklch(0.14 0.005 280);
+}
+
+:root {
+  --radius: 0;
+  --background: oklch(0.09 0.005 280);
+  --foreground: oklch(0.94 0.015 80);
+  --card: oklch(0.13 0.005 280);
+  --card-foreground: oklch(0.94 0.015 80);
+  --popover: oklch(0.13 0.005 280);
+  --popover-foreground: oklch(0.94 0.015 80);
+  --primary: oklch(0.73 0.09 75);
+  --primary-foreground: oklch(0.09 0.005 280);
+  --secondary: oklch(0.14 0.005 280);
+  --secondary-foreground: oklch(0.94 0.015 80);
+  --muted: oklch(0.18 0.005 280);
+  --muted-foreground: oklch(0.65 0.015 80);
+  --accent: oklch(0.73 0.09 75);
+  --accent-foreground: oklch(0.09 0.005 280);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.73 0.09 75);
+  --chart-1: oklch(0.73 0.09 75);
+  --chart-2: oklch(0.82 0.08 78);
+  --chart-3: oklch(0.58 0.08 72);
+  --chart-4: oklch(0.65 0.015 80);
+  --chart-5: oklch(0.94 0.015 80);
+  --sidebar: oklch(0.09 0.005 280);
+  --sidebar-foreground: oklch(0.94 0.015 80);
+  --sidebar-primary: oklch(0.73 0.09 75);
+  --sidebar-primary-foreground: oklch(0.09 0.005 280);
+  --sidebar-accent: oklch(0.14 0.005 280);
+  --sidebar-accent-foreground: oklch(0.94 0.015 80);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.73 0.09 75);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Custom cursor — hide default on desktop */
+    @media (pointer: fine) {
+      cursor: none !important;
+    }
+  }
+  /* Ensure all interactive elements also hide cursor on desktop */
+  @media (pointer: fine) {
+    a, button, input, textarea, select, [role="button"] {
+      cursor: none !important;
+    }
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.9;
+    background-color: #080808;
+    color: #F0EBE0;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 4rem;
+      padding-right: 4rem;
+      max-width: 1400px;
+    }
+  }
+
+  /* Gold gradient text */
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #C9A96E 0%, #E8C97A 50%, #C9A96E 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Gold line separator */
+  .gold-line {
+    display: block;
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #C9A96E, transparent);
+  }
+
+  .gold-line-full {
+    display: block;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #C9A96E 30%, #C9A96E 70%, transparent);
+    opacity: 0.3;
+  }
+
+  /* Luxury button */
+  .btn-luxury {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2.5rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #C9A96E;
+    border: 1px solid #C9A96E;
+    background: transparent;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+  }
+
+  .btn-luxury::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #C9A96E 0%, #E8C97A 100%);
+    transition: left 0.4s ease;
+    z-index: -1;
+  }
+
+  .btn-luxury:hover {
+    color: #080808;
+  }
+
+  .btn-luxury:hover::before {
+    left: 0;
+  }
+
+  /* Luxury button filled */
+  .btn-luxury-filled {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2.5rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #080808;
+    background: linear-gradient(135deg, #C9A96E 0%, #E8C97A 100%);
+    border: 1px solid transparent;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+  }
+
+  .btn-luxury-filled:hover {
+    background: transparent;
+    color: #C9A96E;
+    border-color: #C9A96E;
+  }
+
+  /* Section label */
+  .section-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #C9A96E;
+  }
+
+  /* Noise texture overlay */
+  .noise-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Image hover effect */
+  .img-luxury {
+    overflow: hidden;
+    position: relative;
+  }
+
+  .img-luxury img {
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .img-luxury:hover img {
+    transform: scale(1.05);
+  }
+
+  /* Gold border card */
+  .card-luxury {
+    background: #0F0F0F;
+    border: 1px solid rgba(201, 169, 110, 0.15);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card-luxury:hover {
+    border-color: rgba(201, 169, 110, 0.4);
+    box-shadow: 0 0 40px rgba(201, 169, 110, 0.05);
+  }
+
+  /* Watermark text */
+  .watermark-text {
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(6rem, 15vw, 16rem);
+    font-weight: 700;
+    color: rgba(201, 169, 110, 0.03);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+  }
+
+  /* Scroll reveal animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
